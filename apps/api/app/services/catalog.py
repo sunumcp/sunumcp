@@ -96,6 +96,15 @@ async def get_server(session: AsyncSession, server_id: str) -> ServerDetail | No
     return _to_detail(server, version)
 
 
+async def list_hub_scan_jobs(session: AsyncSession) -> list[tuple[str, str]]:
+    rows = (await session.execute(select(Server).where(Server.hosted_by_hub.is_(True)))).scalars()
+    out: list[tuple[str, str]] = []
+    for server in rows:
+        if server.repository:
+            out.append((server.id, server.repository))
+    return out
+
+
 async def search_tools(session: AsyncSession, q: str) -> list[dict]:
     if not q:
         return []

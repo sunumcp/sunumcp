@@ -79,12 +79,19 @@ API must be running (Postgres + seed). Secrets (gitleaks or builtin) plus Semgre
 if `semgrep` is on `PATH`, pinned to `git rev-parse HEAD`.
 
 ```bash
+# Redis must be up (compose). Then the worker consumes queues:
 cd apps/worker
 uv sync
-uv run python -m app.scan_once --all-refs
+export REDIS_URL=redis://127.0.0.1:16379/0
+uv run python -m app.main
 ```
 
-The worker has **no** DB access; it posts to `/api/v1/internal/scan-results`.
+API startup enqueues a scan job per hub ref. Sandbox tab on a fiche → Redis → worker
+runs the MCP over **stdio** (read-only tools only). Manual one-shot still works:
+
+```bash
+uv run python -m app.scan_once --all-refs
+```
 
 ## Architecture
 

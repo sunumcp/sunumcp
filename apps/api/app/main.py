@@ -2,11 +2,13 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from redis.exceptions import RedisError
 
 from app.config import get_settings
 from app.db import Base, SessionLocal, engine
 from app.models import orm as _orm  # noqa: F401
 from app.routers import v1
+from app.services import catalog, queue
 from app.services.seed import seed_if_empty
 
 settings = get_settings()
@@ -21,6 +23,13 @@ async def lifespan(_app: FastAPI):
     async with SessionLocal() as session:
         result = await seed_if_empty(session)
         print(f"[sunumcp] seed: {result}")
+        try:
+            jobs = await catalog.list_hub_scan_jobs(session)
+            for server_id, path in jobs:
+                await queue.enqueue_scan(server_id=server_id, path=path)
+            print(f"[sunumcp] queued {len(jobs)} hub scan job(s)")
+        except (OSError, RedisError) as exc:
+            print(f"[sunumcp] scan queue skipped: {exc}")
     yield
     await engine.dispose()
 

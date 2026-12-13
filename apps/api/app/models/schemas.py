@@ -108,3 +108,22 @@ class ScanResultOut(BaseModel):
     status: VersionStatus
     scan_summary: str
     commit_sha: str | None = None
+
+
+class ScanQueuedOut(BaseModel):
+    server_id: str
+    status: str = "queued"
+
+
+class SandboxStartIn(BaseModel):
+    server_id: str
+    tool: str
+    arguments: dict = Field(default_factory=dict)
+
+
+class SandboxSessionOut(BaseModel):
+    id: str
+    status: str
+    tool: str | None = None
+    result: dict | list | str | None = None
+    error: str | None = None
