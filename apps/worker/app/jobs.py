@@ -60,8 +60,7 @@ async def run_sandbox_job(job: dict) -> dict:
     arguments = _coerce_args(job.get("arguments") or {})
     params = StdioServerParameters(
         command="uv",
-        args=["run", "python", "server.py"],
-        cwd=str(cwd),
+        args=["run", "--directory", str(cwd), "python", "server.py"],
     )
     async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
         await session.initialize()

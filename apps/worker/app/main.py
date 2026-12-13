@@ -8,6 +8,7 @@ import logging
 import os
 
 from redis.asyncio import Redis
+from redis.exceptions import TimeoutError as RedisTimeout
 
 from app.jobs import persist_sandbox, run_sandbox_job, run_scan_job
 
@@ -39,7 +40,10 @@ async def loop() -> None:
     log.info("worker starting redis=%s", redis_url)
     redis = Redis.from_url(redis_url, decode_responses=True)
     while True:
-        item = await redis.brpop([SCAN_QUEUE, SANDBOX_QUEUE], timeout=5)
+        try:
+            item = await redis.brpop([SCAN_QUEUE, SANDBOX_QUEUE], timeout=5)
+        except RedisTimeout:
+            continue
         if not item:
             continue
         queue, raw = item
