@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
@@ -8,12 +8,20 @@ from app.models.schemas import (
     HealthOut,
     InstallConfig,
     RequestOut,
+    ScanResultIn,
+    ScanResultOut,
     SearchResponse,
     ServerDetail,
 )
 from app.services import catalog, install
 
 router = APIRouter(prefix="/api/v1")
+
+
+def require_worker(x_worker_token: str | None = Header(default=None, alias="X-Worker-Token")) -> None:
+    expected = get_settings().worker_token
+    if not expected or x_worker_token != expected:
+        raise HTTPException(status_code=401, detail="Invalid worker token")
 
 
 @router.get("/health", response_model=HealthOut)
@@ -92,5 +100,17 @@ async def sandbox_session() -> dict:
     return {
         "id": "sbx-placeholder",
         "status": "queued",
-        "message": "Sandbox réservée machine B — stub V1.",
+        "message": "Sandbox reserved for machine B — V1 stub.",
     }
+
+
+@router.post("/internal/scan-results", response_model=ScanResultOut)
+async def ingest_scan_result(
+    payload: ScanResultIn,
+    db: AsyncSession = Depends(get_db),
+    _: None = Depends(require_worker),
+) -> ScanResultOut:
+    result = await catalog.apply_scan_result(db, payload)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Server version not found")
+    return result

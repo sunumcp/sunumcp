@@ -11,11 +11,14 @@ from sqlalchemy.orm import selectinload
 from app.models.orm import FeatureRequest, Server, ServerVersion, Tool
 from app.models.schemas import (
     RequestOut,
+    ScanResultIn,
+    ScanResultOut,
     ServerDetail,
     ServerSummary,
     ServerType,
     ToolOut,
     VerificationLevel,
+    VersionStatus,
 )
 
 
@@ -133,6 +136,44 @@ async def list_requests(session: AsyncSession) -> list[RequestOut]:
         )
         for r in rows
     ]
+
+
+async def apply_scan_result(session: AsyncSession, payload: ScanResultIn) -> ScanResultOut | None:
+    stmt = (
+        select(ServerVersion)
+        .where(
+            ServerVersion.server_id == payload.server_id,
+            ServerVersion.is_latest.is_(True),
+        )
+        .limit(1)
+    )
+    version = (await session.execute(stmt)).scalar_one_or_none()
+    if version is None:
+        return None
+
+    sha = payload.commit_sha
+    n = len(payload.findings)
+    short = (sha or "")[:7] or "unknown"
+    if payload.ok and n == 0:
+        version.status = VersionStatus.published.value
+        version.scan_summary = f"Scan secrets OK ({payload.engine}) sur {short} — 0 secret."
+    else:
+        version.status = VersionStatus.warning.value
+        version.scan_summary = (
+            f"Scan secrets : {n} constat(s) ({payload.engine}) sur {short}."
+        )
+    version.verification = VerificationLevel.scanned.value
+    if sha:
+        version.commit_sha = sha
+    await session.commit()
+    await session.refresh(version)
+    return ScanResultOut(
+        server_id=payload.server_id,
+        verification=VerificationLevel(version.verification),
+        status=VersionStatus(version.status),
+        scan_summary=version.scan_summary or "",
+        commit_sha=version.commit_sha,
+    )
 
 
 def _to_summary(server: Server, version: ServerVersion) -> ServerSummary:

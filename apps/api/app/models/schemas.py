@@ -85,3 +85,25 @@ class HealthOut(BaseModel):
     status: str
     version: str
     env: str
+
+
+class ScanFindingIn(BaseModel):
+    rule: str
+    path: str
+    line: int = 0
+
+
+class ScanResultIn(BaseModel):
+    server_id: str
+    engine: str
+    ok: bool
+    commit_sha: str | None = None
+    findings: list[ScanFindingIn] = Field(default_factory=list)
+
+
+class ScanResultOut(BaseModel):
+    server_id: str
+    verification: VerificationLevel
+    status: VersionStatus
+    scan_summary: str
+    commit_sha: str | None = None
