@@ -46,16 +46,19 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install gitleaks, semgrep, trivy
+        working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
           curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v8.24.0/gitleaks_8.24.0_linux_x64.tar.gz" \
-            | tar -xz -C /usr/local/bin gitleaks
-          python -m pip install --quiet semgrep
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \
-            | sh -s -- -b /usr/local/bin v0.66.0
-          gitleaks version
-          semgrep --version
-          trivy --version
+            | tar -xz -C "$HOME/.local/bin" gitleaks
+          python -m pip install --user --quiet semgrep
+          curl -sSL "https://github.com/aquasecurity/trivy/releases/download/v0.66.0/trivy_0.66.0_Linux-64bit.tar.gz" \
+            | tar -xz -C "$HOME/.local/bin" trivy
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/gitleaks" version
+          python -m semgrep --version
+          "$HOME/.local/bin/trivy" --version
       - run: uv sync --extra dev
       - run: uvx ruff check sunumcp_scanner tests
       - run: uv run pytest
