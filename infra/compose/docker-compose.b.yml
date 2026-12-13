@@ -1,0 +1,12 @@
+# Machine B — isolated workers (scan + sandbox). No Postgres access.
+services:
+  worker:
+    build:
+      context: ../../apps/worker
+      dockerfile: Dockerfile
+    environment:
+      REDIS_URL: redis://host.docker.internal:6379/0
+      # In production: Redis reachable from A only via private network / tunnel
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    # gVisor / nested containers: harden before production

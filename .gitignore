@@ -1,0 +1,44 @@
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.turbo/
+
+# Docker / data
+data/
+*.sqlite
+*.db
+
+# Logs & reports
+logs/
+*.log
+tmp/
+.cache/
+
+# Agent / local
+agent-tools/
+canvases/

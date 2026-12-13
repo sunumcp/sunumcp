@@ -1,0 +1,18 @@
+[project]
+name = "sn-jours-feries"
+version = "0.1.0"
+description = "MCP server — jours fériés du Sénégal"
+requires-python = ">=3.12"
+dependencies = [
+  "mcp[cli]>=1.6.0",
+]
+
+[project.scripts]
+sn-jours-feries = "server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]

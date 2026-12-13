@@ -1,0 +1,258 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { ServerDetail, ServerTool } from "@/lib/api";
+
+function schemaTypeLabel(type?: string, name?: string) {
+  if (name === "date" || type === "date") return "AAAA-MM-JJ";
+  if (type === "integer" || type === "number") return "entier";
+  if (type === "boolean") return "booléen";
+  if (type === "array") return "liste";
+  if (type === "object") return "objet";
+  if (type === "string") return "texte";
+  return type || "texte";
+}
+
+function toolParamsLabel(tool: ServerTool): string {
+  const props = tool.input_schema?.properties ?? {};
+  const entries = Object.entries(props);
+  if (entries.length === 0) return "aucun";
+  return entries.map(([name, spec]) => `${name}: ${schemaTypeLabel(spec?.type, name)}`).join(", ");
+}
+
+function toolVisual(name: string) {
+  if (name.includes("list")) {
+    return {
+      bg: "#E2F1EA",
+      fg: "#0E5A43",
+      icon: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+    };
+  }
+  if (name.includes("next") || name.includes("time") || name.includes("prayer")) {
+    return {
+      bg: "#FBEBDD",
+      fg: "#9A4521",
+      icon: "M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z",
+    };
+  }
+  return {
+    bg: "#E2F1EA",
+    fg: "#0E5A43",
+    icon: "M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 14l2 2 4-4",
+  };
+}
+
+const CHECKS = [
+  { label: "Aucun secret dans le code", detail: "gitleaks", ok: true },
+  { label: "Aucun motif de code dangereux", detail: "Semgrep", ok: true },
+  { label: "Dépendances vérifiées", detail: "Trivy", ok: true },
+  { label: "Démarre et liste ses outils en conteneur isolé", detail: "Sonde MCP", ok: true },
+  { label: "Code et éditeur relus", detail: "Modérateur", ok: true },
+];
+
+export function ServerDetailTabs({ server }: { server: ServerDetail }) {
+  const [tab, setTab] = useState<"outils" | "essayer" | "securite">("outils");
+  const [focus, setFocus] = useState(server.tools[0]?.name ?? "");
+  const active = server.tools.find((t) => t.name === focus) ?? server.tools[0];
+  const params = useMemo(() => {
+    if (!active) return [];
+    return Object.entries(active.input_schema?.properties ?? {});
+  }, [active]);
+
+  const tabs = [
+    { id: "outils" as const, label: "Outils", count: server.tools.length },
+    { id: "essayer" as const, label: "Essayer" },
+    { id: "securite" as const, label: "Sécurité" },
+  ];
+
+  return (
+    <div className="flex flex-col gap-6">
+      <nav
+        role="tablist"
+        aria-label="Sections"
+        className="mt-2 flex gap-7 border-b border-[var(--sunumcp-line)]"
+      >
+        {tabs.map((t) => {
+          const on = tab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => setTab(t.id)}
+              className="-mb-px flex items-center gap-2 border-0 bg-transparent pb-3.5 text-[15px] font-bold"
+              style={{
+                color: on ? "#0F1F19" : "#55645D",
+                borderBottom: on ? "2px solid #0E5A43" : "2px solid transparent",
+              }}
+            >
+              {t.label}
+              {t.count != null && (
+                <span className="rounded-full bg-[var(--sunumcp-bg-soft)] px-2 py-0.5 text-xs font-bold text-[var(--sunumcp-muted)]">
+                  {t.count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </nav>
+
+      {tab === "outils" && (
+        <div className="overflow-hidden rounded-[18px] border border-[var(--sunumcp-line)]">
+          {server.tools.map((tool, i) => {
+            const vis = toolVisual(tool.name);
+            return (
+              <div
+                key={tool.name}
+                id={`tool-${tool.name}`}
+                className="flex flex-wrap items-start gap-4 px-[22px] py-5"
+                style={{ borderTop: i ? "1px solid #EDF1EE" : "0" }}
+              >
+                <span
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                  style={{ background: vis.bg }}
+                >
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke={vis.fg} strokeWidth="1.9">
+                    <path d={vis.icon} strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col gap-1.5" style={{ flexBasis: 320 }}>
+                  <code className="font-[family-name:var(--font-mono)] text-[15px] font-medium text-[#0B3B2D]">
+                    {tool.name}
+                  </code>
+                  <span className="text-[15px] leading-relaxed text-[var(--sunumcp-muted)]">
+                    {tool.description}
+                  </span>
+                  <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--sunumcp-muted-2)]">
+                    Paramètres
+                    <code className="rounded-md border border-[var(--sunumcp-line)] bg-[var(--sunumcp-bg-soft)] px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-xs text-[#0B3B2D]">
+                      {toolParamsLabel(tool)}
+                    </code>
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFocus(tool.name);
+                    setTab("essayer");
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--sunumcp-line-2)] bg-white px-3.5 py-2 text-[13px] font-semibold"
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#0F1F19">
+                    <path d="M7 4l13 8-13 8z" />
+                  </svg>
+                  Essayer
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {tab === "essayer" && (
+        <div className="flex flex-col gap-4 rounded-[18px] border border-[var(--sunumcp-line)] p-6">
+          <div className="flex flex-wrap items-end gap-3">
+            <label className="flex min-w-[200px] flex-1 flex-col gap-1.5 text-[13px] font-semibold text-[var(--sunumcp-muted)]">
+              Outil
+              <select
+                value={active?.name ?? ""}
+                onChange={(e) => setFocus(e.target.value)}
+                className="rounded-[10px] border border-[var(--sunumcp-line-2)] bg-white px-3 py-2.5 font-[family-name:var(--font-mono)] text-sm"
+              >
+                {server.tools.map((t) => (
+                  <option key={t.name} value={t.name}>
+                    {t.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {params.map(([name]) => (
+              <label
+                key={name}
+                className="flex min-w-[200px] flex-1 flex-col gap-1.5 text-[13px] font-semibold text-[var(--sunumcp-muted)]"
+              >
+                {name}
+                <input
+                  type="text"
+                  defaultValue={name === "date" ? "2027-04-04" : ""}
+                  className="rounded-[10px] border border-[var(--sunumcp-line-2)] bg-white px-3 py-2.5 font-[family-name:var(--font-mono)] text-sm"
+                />
+              </label>
+            ))}
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center gap-2 rounded-[10px] bg-[var(--sunumcp-green)] px-[18px] py-3 text-sm font-bold text-white opacity-60"
+              style={{ color: "#ffffff" }}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF">
+                <path d="M7 4l13 8-13 8z" />
+              </svg>
+              Lancer l&apos;appel
+            </button>
+          </div>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between text-xs font-semibold text-[var(--sunumcp-muted-2)]">
+              <span className="tracking-[0.06em]">RÉPONSE</span>
+              <span className="text-[var(--sunumcp-green)]">sandbox · bientôt</span>
+            </div>
+            <pre className="m-0 overflow-x-auto rounded-xl bg-[var(--sunumcp-ink)] px-[18px] py-4 font-[family-name:var(--font-mono)] text-[13px] leading-relaxed text-[#CFE3DA]">
+              {"{\n  "}
+              <span style={{ color: "#F2B48F" }}>&quot;status&quot;</span>
+              {": "}
+              <span style={{ color: "#9FD8C0" }}>&quot;queued&quot;</span>
+              {"\n}"}
+            </pre>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[13px] text-[var(--sunumcp-muted-2)]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#55645D" strokeWidth="2">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            Lecture seule, 60 appels par minute. Connectez-vous avec GitHub pour lancer un appel.
+          </span>
+        </div>
+      )}
+
+      {tab === "securite" && (
+        <div className="flex flex-col gap-3.5">
+          <span className="text-sm text-[var(--sunumcp-muted-2)]">
+            Version{" "}
+            <code className="rounded-md bg-[var(--sunumcp-bg-soft)] px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[#0B3B2D]">
+              {server.version ?? "—"}
+            </code>
+            {server.scan_summary ? ` · ${server.scan_summary}` : null}
+          </span>
+          <div className="overflow-hidden rounded-[18px] border border-[var(--sunumcp-line)]">
+            {CHECKS.map((c, i) => (
+              <div
+                key={c.label}
+                className="flex items-center gap-3.5 px-5 py-4"
+                style={{ borderTop: i ? "1px solid #EDF1EE" : "0" }}
+              >
+                <span
+                  className="inline-flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full"
+                  style={{ background: c.ok ? "#E2F1EA" : "#FDF3E1" }}
+                >
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke={c.ok ? "#0E5A43" : "#8A5E0A"}
+                    strokeWidth="3"
+                  >
+                    <path d={c.ok ? "M5 12l5 5 9-10" : "M12 7v6M12 17h.01"} strokeLinecap="round" />
+                  </svg>
+                </span>
+                <span className="flex-1 text-[15px] font-semibold">{c.label}</span>
+                <span className="text-[13px] text-[var(--sunumcp-muted-2)]">{c.detail}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

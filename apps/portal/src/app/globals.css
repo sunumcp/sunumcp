@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  --sunumcp-green: #0e5a43;
+  --sunumcp-green-hover: #0b4835;
+  --sunumcp-green-deep: #0b3b2d;
+  --sunumcp-green-soft: #e2f1ea;
+  --sunumcp-green-mid: #2e8a6a;
+  --sunumcp-orange: #cf6a3d;
+  --sunumcp-orange-soft: #fbebdd;
+  --sunumcp-gold: #e9a23b;
+  --sunumcp-gold-soft: #fcf2dc;
+  --sunumcp-blue: #2b4a86;
+  --sunumcp-blue-soft: #edf2fb;
+  --sunumcp-ink: #0f1f19;
+  --sunumcp-ink-2: #33433c;
+  --sunumcp-muted: #45544d;
+  --sunumcp-muted-2: #55645d;
+  --sunumcp-bg: #ffffff;
+  --sunumcp-bg-soft: #f4f7f5;
+  --sunumcp-line: #e4e9e5;
+  --sunumcp-line-2: #dce3de;
+  --sunumcp-line-3: #edf1ee;
+  --font-sans: var(--font-inter), "Segoe UI", sans-serif;
+  --font-display: var(--font-manrope), var(--font-sans);
+  --font-brand: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* Wordmark sunuMCP — voix africaine × protocole */
+.sunu-wordmark {
+  font-feature-settings: "ss01" 1, "kern" 1, "liga" 1;
+}
+
+.sunu-wordmark__sunu {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 80, "WONK" 90, "opsz" 72;
+  line-height: 0.9;
+}
+
+.sunu-wordmark__mcp {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  font-size: 0.88em;
+  line-height: 1;
+  position: relative;
+  top: -0.06em;
+}
+
+.sunu-wordmark__diamond {
+  opacity: 0.95;
+}
+
+body {
+  margin: 0;
+  background: var(--sunumcp-bg);
+  color: var(--sunumcp-ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a.sunu-link {
+  color: var(--sunumcp-green);
+}
+
+a.sunu-link:hover {
+  color: var(--sunumcp-green-hover);
+}
+
+/* CTA plein : blanc forcé (évite vert-sur-vert) */
+a.sunu-solid,
+a.sunu-solid:link,
+a.sunu-solid:visited,
+a.sunu-solid:hover,
+a.sunu-solid:active,
+a.sunu-solid:focus {
+  color: #ffffff !important;
+}
+
+a.sunu-ink,
+a.sunu-ink:visited,
+a.sunu-ink:hover {
+  color: var(--sunumcp-ink);
+}
+
+a.sunu-muted,
+a.sunu-muted:hover {
+  color: var(--sunumcp-ink-2);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--sunumcp-gold) 35%, white);
+  color: var(--sunumcp-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sunumcp-green);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@keyframes sunu-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sunu-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.sunu-fade-up {
+  animation: sunu-fade-up 0.65s ease-out both;
+}
+
+.sunu-fade-up-delay {
+  animation: sunu-fade-up 0.75s ease-out 0.12s both;
+}
+
+.sunu-float {
+  animation: sunu-float 5.5s ease-in-out infinite;
+}
+
+.sunu-lift {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.sunu-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Conteneur full-width : bord à bord, padding latéral fluide */
+.sunu-shell {
+  width: 100%;
+  padding-left: clamp(1.25rem, 4vw, 3.5rem);
+  padding-right: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunu-fade-up,
+  .sunu-fade-up-delay,
+  .sunu-float {
+    animation: none;
+  }
+
+  .sunu-lift,
+  .sunu-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}

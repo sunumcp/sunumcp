@@ -1,0 +1,40 @@
+# Machine A — public face (portal, api, postgres, redis, reference servers later)
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sunumcp
+      POSTGRES_PASSWORD: sunumcp
+      POSTGRES_DB: sunumcp
+    ports:
+      - "15432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sunumcp -d sunumcp"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "16379:6379"
+
+  api:
+    build:
+      context: ../../apps/api
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql+asyncpg://sunumcp:sunumcp@postgres:5432/sunumcp
+      REDIS_URL: redis://redis:6379/0
+      # Host ports when developing outside Compose: 15432 (Postgres), 16379 (Redis)
+      SUNUMCP_ENV: development
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  pgdata:

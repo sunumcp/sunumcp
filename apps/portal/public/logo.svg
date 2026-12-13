@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="SunuMCP">
+  <g fill="none" stroke-width="11" stroke-linecap="round">
+    <path d="M41.53 36.36 A30 30 0 0 1 78.47 36.36" stroke="#0E5A43"/>
+    <path d="M83.64 41.53 A30 30 0 0 1 83.64 78.47" stroke="#CF6A3D"/>
+    <path d="M78.47 83.64 A30 30 0 0 1 41.53 83.64" stroke="#0E5A43"/>
+    <path d="M36.36 78.47 A30 30 0 0 1 36.36 41.53" stroke="#CF6A3D"/>
+  </g>
+  <circle cx="60" cy="12" r="9" fill="#0E5A43"/>
+  <circle cx="108" cy="60" r="9" fill="#CF6A3D"/>
+  <circle cx="60" cy="108" r="9" fill="#0E5A43"/>
+  <circle cx="12" cy="60" r="9" fill="#CF6A3D"/>
+  <rect x="53" y="53" width="14" height="14" rx="3.5" fill="#E9A23B" transform="rotate(45 60 60)"/>
+</svg>

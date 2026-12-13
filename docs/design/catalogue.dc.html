@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>sunuMCP – Catalogue</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="1702c8d2-4d11-411f-90bd-ebc3b044db45" data-page="Catalogue.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0E5A43;text-decoration:none}a:hover{color:#0B4835}
+h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-0.025em}
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; color: #0F1F19; background: #FFFFFF">
+
+<header style="border-bottom: 1px solid #EDF1EE; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #0F1F19">
+<svg width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M41.53 36.36 A30 30 0 0 1 78.47 36.36" stroke="#0E5A43"></path><path d="M83.64 41.53 A30 30 0 0 1 83.64 78.47" stroke="#CF6A3D"></path><path d="M78.47 83.64 A30 30 0 0 1 41.53 83.64" stroke="#0E5A43"></path><path d="M36.36 78.47 A30 30 0 0 1 36.36 41.53" stroke="#CF6A3D"></path></g><circle cx="60" cy="12" r="9" fill="#0E5A43"></circle><circle cx="108" cy="60" r="9" fill="#CF6A3D"></circle><circle cx="60" cy="108" r="9" fill="#0E5A43"></circle><circle cx="12" cy="60" r="9" fill="#CF6A3D"></circle><rect x="53" y="53" width="14" height="14" rx="3.5" fill="#E9A23B" transform="rotate(45 60 60)"></rect></svg>
+<span style="font-family: Manrope, sans-serif; font-size: 20px; letter-spacing: -0.02em"><span style="font-weight: 500">sunu</span><span style="font-weight: 800; color: #0E5A43">MCP</span></span>
+</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="Catalogue.dc.html" aria-current="page" style="color: #0F1F19; font-weight: 700">Catalogue</a>
+<a href="Demandes.dc.html" style="color: #33433C">Demandes</a>
+<a href="#docs" style="color: #33433C">Docs</a>
+</nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<div style="position: relative; display: flex; align-items: center">
+<label for="langue" style="position: absolute; left: -9999px">Langue</label>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#45544D" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 11px; pointer-events: none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"></path></svg>
+<select id="langue" style="appearance: none; -webkit-appearance: none; border: 1px solid #DCE3DE; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #0F1F19; padding: 9px 32px 9px 34px; cursor: pointer">
+<option>Français</option>
+<option>English</option>
+</select>
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#45544D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 11px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+<a href="#connexion" style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #0F1F19; padding: 10px 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1F19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>Connexion</a>
+<a href="Publier.dc.html" style="background: #0E5A43; color: #FFFFFF; font-size: 15px; font-weight: 600; padding: 10px 16px; border-radius: 10px">Publier</a>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 96px; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h1 style="position: absolute; left: -9999px">Catalogue</h1>
+<nav aria-label="Fil d'Ariane" style="display: flex; align-items: center; gap: 8px; font-size: 15px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 6px; color: #55645D; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55645D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Accueil</a>
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA8A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+<span aria-current="page" style="color: #0F1F19; font-weight: 700">Catalogue</span>
+</nav>
+<div style="display: flex; align-items: center; gap: 14px">
+<button role="switch" aria-checked="{{verifiedOnly}}" onClick="{{toggleVerified}}" style="display: flex; align-items: center; gap: 10px; border: 1px solid #DCE3DE; border-radius: 999px; background: #FFFFFF; padding: 6px 8px 6px 12px; font: inherit; font-size: 14px; font-weight: 600; color: #0F1F19; cursor: pointer">
+<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E5A43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>Vérifiés uniquement
+<span aria-hidden="true" style="width: 34px; height: 20px; flex: none; border-radius: 99px; background: {{switchBg}}; display: flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: {{switchJustify}}"><span style="width: 16px; height: 16px; border-radius: 99px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15,31,25,0.25)"></span></span></button>
+<span style="font-size: 13px; font-weight: 700; color: #0E5A43; background: #E2F1EA; padding: 5px 11px; border-radius: 999px">[N] serveurs</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<form role="search" style="flex: 1 1 100%; display: flex; gap: 6px; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 16px; padding: 6px; box-shadow: 0 6px 20px rgba(15,31,25,0.05)">
+<label for="q2" style="position: absolute; left: -9999px">Rechercher un serveur</label>
+<div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0 10px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55645D" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="q2" type="search" value="férié" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; padding: 11px 0; background: transparent; color: #0F1F19">
+</div>
+<button type="submit" aria-label="Rechercher" style="width: 46px; height: 46px; flex: none; border: 0; border-radius: 11px; background: #0E5A43; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"></path><path d="M21 3l-7 18-4-7-7-4z"></path></svg></button>
+</form>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+<aside aria-label="Filtres" style="flex: 0 1 248px; min-width: 220px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #55645D; margin-bottom: 6px">DOMAINE</span>
+<sc-for list="{{domains}}" as="d" hint-placeholder-count="6">
+<a href="Catalogue.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: {{d.rowBg}}; color: #0F1F19; font-size: 14px; font-weight: {{d.weight}}">
+<span aria-hidden="true" style="width: 28px; height: 28px; flex: none; border-radius: 8px; background: {{d.bg}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{d.fg}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{d.icon}}"></path></svg></span>{{d.name}}</a>
+</sc-for>
+<a href="Catalogue.dc.html" style="padding: 6px 10px; font-size: 14px; font-weight: 600">Tous les domaines →</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #55645D; margin-bottom: 6px">PAYS</span>
+<sc-for list="{{countries}}" as="c" hint-placeholder-count="6">
+<button role="checkbox" aria-checked="{{c.on}}" style="display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 0; background: transparent; font: inherit; font-size: 14px; color: #0F1F19; cursor: pointer; text-align: left">
+<span aria-hidden="true" style="width: 17px; height: 17px; flex: none; box-sizing: border-box; border-radius: 5px; border: 1.5px solid {{c.boxBorder}}; background: {{c.boxBg}}; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span aria-hidden="true" style="position: relative; width: 24px; height: 16px; flex: none; border-radius: 3px; overflow: hidden; display: flex; flex-direction: {{c.dir}}; outline: 1px solid rgba(15,31,25,0.10)">
+<sc-for list="{{c.s}}" as="band" hint-placeholder-count="3"><span style="flex: 1; background: {{band}}"></span></sc-for>
+<sc-if value="{{c.star}}" hint-placeholder-val="{{ false }}"><svg width="8" height="8" viewBox="0 0 24 24" style="position: absolute; left: 8px; top: 4px"><path d="M12 2L14.35 8.76L21.51 8.91L15.8 13.24L17.88 20.09L12 16L6.12 20.09L8.2 13.24L2.49 8.91L9.65 8.76Z" fill="{{c.sf}}" stroke="{{c.ss}}" stroke-width="{{c.sw}}" stroke-linejoin="round"></path></svg></sc-if>
+</span>
+{{c.name}}</button>
+</sc-for>
+<a href="Catalogue.dc.html" style="padding: 6px 10px; font-size: 14px; font-weight: 600">Tous les pays →</a>
+</div>
+</aside>
+
+<section aria-label="Résultats" style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="6">
+<a href="Fiche.dc.html" style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid #E4E9E5; border-radius: 18px; background: #FFFFFF; color: #0F1F19; box-shadow: 0 1px 2px rgba(15,31,25,0.04)">
+<div style="display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 42px; height: 42px; flex: none; border-radius: 12px; background: {{r.bg}}; color: {{r.fg}}; display: flex; align-items: center; justify-content: center; font-family: Manrope, sans-serif; font-weight: 800; font-size: 14px">{{r.ini}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 17px">{{r.name}}</span><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: #55645D">par {{r.by}}<span aria-hidden="true" style="width: 3px; height: 3px; border-radius: 99px; background: #9AA8A1"></span><span title="Mis à jour {{r.updated}}" style="display: flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7A73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{r.updated}}</span></span></span>
+<span title="Licence {{r.license}}" style="align-self: flex-start; display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #45544D; border: 1px solid #E4E9E5; padding: 4px 9px; border-radius: 999px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#55645D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"></path></svg>{{r.license}}</span>
+</div>
+<span style="font-size: 15px; line-height: 1.5; color: #45544D; min-height: 45px">{{r.desc}}</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid #EDF1EE">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #33433C">
+<span aria-hidden="true" style="position: relative; width: 21px; height: 14px; flex: none; border-radius: 3px; overflow: hidden; display: flex; flex-direction: {{r.c.dir}}; outline: 1px solid rgba(15,31,25,0.10)">
+<sc-for list="{{r.c.s}}" as="band" hint-placeholder-count="3"><span style="flex: 1; background: {{band}}"></span></sc-for>
+<sc-if value="{{r.c.star}}" hint-placeholder-val="{{ false }}"><svg width="7" height="7" viewBox="0 0 24 24" style="position: absolute; left: 7px; top: 3.5px"><path d="M12 2L14.35 8.76L21.51 8.91L15.8 13.24L17.88 20.09L12 16L6.12 20.09L8.2 13.24L2.49 8.91L9.65 8.76Z" fill="{{r.c.sf}}" stroke="{{r.c.ss}}" stroke-width="{{r.c.sw}}" stroke-linejoin="round"></path></svg></sc-if>
+</span>{{r.c.name}}<span aria-hidden="true" style="width: 3px; height: 3px; border-radius: 99px; background: #9AA8A1"></span><span title="{{r.tools}} outils" aria-label="{{r.tools}} outils" style="display: flex; align-items: center; gap: 5px; font-weight: 600"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#55645D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>{{r.tools}}</span></span>
+<span style="display: flex; gap: 5px; font-size: 12px; font-weight: 600">
+<span style="padding: 4px 9px; border-radius: 999px; background: {{r.scanBg}}; color: {{r.scanFg}}">{{r.scan}}</span>
+<sc-if value="{{r.verified}}" hint-placeholder-val="{{ true }}"><span style="padding: 4px 9px; border-radius: 999px; background: #E2F1EA; color: #0E5A43">Vérifié</span></sc-if>
+</span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+</div>
+</main>
+
+<footer id="docs" style="background: #F4F7F5">
+<svg width="100%" height="8" aria-hidden="true" style="display: block"><defs><pattern id="wax4" width="80" height="8" patternUnits="userSpaceOnUse"><rect width="80" height="8" fill="#0B3B2D"></rect><path d="M0 8 L4 0 L8 8 Z" fill="#0E5A43"></path><path d="M20 8 L24 0 L28 8 Z" fill="#CF6A3D"></path><rect x="50" y="1.5" width="5" height="5" rx="1" fill="#E9A23B" transform="rotate(45 52.5 4)"></rect><path d="M64 8 L68 0 L72 8 Z" fill="#2E8A6A"></path></pattern></defs><rect width="100%" height="8" fill="url(#wax4)"></rect></svg>
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 36px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; justify-content: space-between">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px; max-width: 380px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; color: #0F1F19"><svg width="36" height="36" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M41.53 36.36 A30 30 0 0 1 78.47 36.36" stroke="#0E5A43"></path><path d="M83.64 41.53 A30 30 0 0 1 83.64 78.47" stroke="#CF6A3D"></path><path d="M78.47 83.64 A30 30 0 0 1 41.53 83.64" stroke="#0E5A43"></path><path d="M36.36 78.47 A30 30 0 0 1 36.36 41.53" stroke="#CF6A3D"></path></g><circle cx="60" cy="12" r="9" fill="#0E5A43"></circle><circle cx="108" cy="60" r="9" fill="#CF6A3D"></circle><circle cx="60" cy="108" r="9" fill="#0E5A43"></circle><circle cx="12" cy="60" r="9" fill="#CF6A3D"></circle><rect x="53" y="53" width="14" height="14" rx="3.5" fill="#E9A23B" transform="rotate(45 60 60)"></rect></svg><span style="font-family: Manrope, sans-serif; font-size: 24px; letter-spacing: -0.02em"><span style="font-weight: 500">sunu</span><span style="font-weight: 800; color: #0E5A43">MCP</span></span></a>
+<span style="font-size: 15px; line-height: 1.65; color: #45544D">Le registre communautaire des serveurs MCP pour l'Afrique. <em style="font-style: normal; color: #0F1F19; font-weight: 600">Sunu</em> veut dire « notre » en wolof.</span>
+<div style="display: flex; gap: 10px">
+<a href="#docs" aria-label="GitHub" style="width: 40px; height: 40px; border-radius: 99px; border: 1px solid #DCE3DE; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#33433C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg></a>
+<a href="#docs" aria-label="LinkedIn" style="width: 40px; height: 40px; border-radius: 99px; border: 1px solid #DCE3DE; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#33433C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg></a>
+<a href="#docs" aria-label="Nous écrire" style="width: 40px; height: 40px; border-radius: 99px; border: 1px solid #DCE3DE; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#33433C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+</div>
+</div>
+<nav aria-label="Pied de page" style="display: flex; flex-wrap: wrap; gap: 72px">
+<sc-for list="{{footer}}" as="col" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 120px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #55645D">{{col.title}}</span>
+<sc-for list="{{col.links}}" as="lk" hint-placeholder-count="4">
+<a href="#docs" style="font-size: 15px; font-weight: 500; color: #0F1F19">{{lk}}</a>
+</sc-for>
+</div>
+</sc-for>
+</nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; padding-top: 24px; border-top: 1px solid #DCE3DE; font-size: 14px; color: #55645D">
+<span>© 2026 sunuMCP · Code sous licence libre · Compatible MCP Registry</span>
+<span>Fait à Dakar, pour tout le continent.</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1352}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { verifiedOnly: false }; }
+renderVals() {
+const { verifiedOnly } = this.state;
+const F = {
+SN: { name: 'Sénégal', dir: 'row', s: ['#00853F', '#FDEF42', '#E31B23'], star: true, sf: '#00853F', ss: 'none', sw: 0 },
+CI: { name: "Côte d'Ivoire", dir: 'row', s: ['#F77F00', '#FFFFFF', '#009E60'], star: false },
+NG: { name: 'Nigeria', dir: 'row', s: ['#008751', '#FFFFFF', '#008751'], star: false },
+GH: { name: 'Ghana', dir: 'column', s: ['#CE1126', '#FCD116', '#006B3F'], star: true, sf: '#000000', ss: 'none', sw: 0 },
+ML: { name: 'Mali', dir: 'row', s: ['#14B53A', '#FCD116', '#CE1126'], star: false },
+MA: { name: 'Maroc', dir: 'row', s: ['#C1272D'], star: true, sf: 'none', ss: '#006233', sw: 2.4 }
+};
+const ok = { scan: 'Scanné', scanBg: '#EDF2FB', scanFg: '#2B4A86' };
+const pend = { scan: 'Scan en cours', scanBg: '#FDF3E1', scanFg: '#7A5508' };
+const all = [
+Object.assign({ updated: 'il y a 3 jours', license: 'MIT', ini: 'JF', bg: '#E2F1EA', fg: '#0E5A43', name: 'sn-jours-feries', by: 'sunuMCP', desc: 'Jours fériés civils et religieux du Sénégal, avec le prochain à venir.', verified: true, tools: '3', c: F.SN }, ok),
+Object.assign({ updated: 'il y a 2 semaines', license: 'Apache-2.0', ini: 'JF', bg: '#FBEBDD', fg: '#9A4521', name: '[ci-jours-feries]', by: '[ÉDITEUR]', desc: 'Jours fériés officiels de Côte d’Ivoire, année par année.', verified: true, tools: '[N]', c: F.CI }, ok),
+Object.assign({ updated: 'il y a 1 mois', license: 'MIT', ini: 'PH', bg: '#FCF2DC', fg: '#7A5508', name: '[gh-public-holidays]', by: '[ÉDITEUR]', desc: 'Public holidays in Ghana, with upcoming dates.', verified: false, tools: '[N]', c: F.GH }, ok),
+Object.assign({ updated: 'il y a 5 jours', license: 'MIT', ini: 'CS', bg: '#EDF2FB', fg: '#2B4A86', name: 'sn-calendrier-scolaire', by: '[ÉDITEUR]', desc: 'Vacances et jours fériés du calendrier scolaire.', verified: false, tools: '2', c: F.SN }, ok),
+Object.assign({ updated: 'il y a 3 mois', license: 'GPL-3.0', ini: 'JF', bg: '#F1F4E8', fg: '#56702A', name: '[ma-jours-feries]', by: '[ÉDITEUR]', desc: 'Fêtes nationales et religieuses du Maroc.', verified: false, tools: '[N]', c: F.MA }, ok),
+Object.assign({ updated: 'aujourd’hui', license: 'Apache-2.0', ini: 'AG', bg: '#E2F1EA', fg: '#0E5A43', name: 'sn-agenda-public', by: '[ÉDITEUR]', desc: 'Jours de fermeture des administrations et événements publics.', verified: false, tools: '3', c: F.SN }, pend)
+];
+const results = verifiedOnly ? all.filter(r => r.verified) : all;
+const box = on => ({ on: on ? 'true' : 'false', boxBg: on ? '#0E5A43' : '#FFFFFF', boxBorder: on ? '#0E5A43' : '#C5D0C9' });
+const D = (name, bg, fg, icon, on) => ({ name, bg, fg, icon, rowBg: on ? '#F4F7F5' : 'transparent', weight: on ? '700' : '500' });
+return {
+verifiedOnly: verifiedOnly ? 'true' : 'false',
+toggleVerified: () => this.setState({ verifiedOnly: !verifiedOnly }),
+switchBg: verifiedOnly ? '#0E5A43' : '#C5D0C9',
+switchJustify: verifiedOnly ? 'flex-end' : 'flex-start',
+results,
+domains: [
+D('Jours fériés et calendriers', '#EEF6F1', '#0E5A43', 'M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', true),
+D('Santé et pharmacies', '#FBF1E8', '#A24A22', 'M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z', false),
+D('Démarches administratives', '#FDF5E3', '#8A5E0A', 'M3 21h18M4 10h16M12 3l8 5H4zM6 10v8M10 10v8M14 10v8M18 10v8', false),
+D('Statistiques publiques', '#EEF3FB', '#2B4A86', 'M4 20V10M10 20V4M16 20v-7M21 20H3', false),
+D('Foi et heures de prière', '#F1F4E8', '#56702A', 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z', false),
+D('Agriculture et météo', '#EEF6F1', '#2E8A6A', 'M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5z', false)
+],
+countries: [
+Object.assign({}, F.SN, box(true)), Object.assign({}, F.CI, box(true)), Object.assign({}, F.GH, box(true)),
+Object.assign({}, F.MA, box(true)), Object.assign({}, F.NG, box(false)), Object.assign({}, F.ML, box(false))
+],
+footer: [
+{ title: 'PRODUIT', links: ['Catalogue', 'Sandbox', 'CLI sunumcp'] },
+{ title: 'COMMUNAUTÉ', links: ['Publier', 'Demandes', 'Modération', 'GitHub'] },
+{ title: 'RESSOURCES', links: ['Docs', 'Badges', 'Sécurité', 'API'] }
+]
+};
+}
+}
+</script>
+</body>
+</html>
