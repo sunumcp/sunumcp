@@ -1,4 +1,4 @@
-"""Secret scan on a directory. Prefers gitleaks; otherwise builtin regexes."""
+"""Scan a directory: secrets (gitleaks or builtin) + SAST (semgrep on a SHA)."""
 
 from __future__ import annotations
 
@@ -20,7 +20,6 @@ SKIP_DIRS = {
     ".pytest_cache",
 }
 
-# Detection only — not payloads.
 SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("pem-private-key", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")),
     ("github-token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
@@ -43,12 +42,15 @@ TEXT_SUFFIXES = {
     ".sh",
 }
 
+RULES_FILE = Path(__file__).parent / "rules" / "python.yml"
+
 
 @dataclass
 class ScanFinding:
     rule: str
     path: str
     line: int
+    kind: str = "secret"
 
 
 @dataclass
@@ -103,7 +105,7 @@ def _builtin_scan(root: Path) -> list[ScanFinding]:
         for i, line in enumerate(text.splitlines(), start=1):
             for rule, pat in SECRET_PATTERNS:
                 if pat.search(line):
-                    findings.append(ScanFinding(rule=rule, path=rel, line=i))
+                    findings.append(ScanFinding(rule=rule, path=rel, line=i, kind="secret"))
     return findings
 
 
@@ -150,6 +152,60 @@ def _gitleaks_scan(root: Path) -> list[ScanFinding] | None:
                 rule=str(item.get("RuleID") or item.get("Description") or "gitleaks"),
                 path=str(item.get("File") or item.get("Path") or ""),
                 line=int(item.get("StartLine") or 0),
+                kind="secret",
+            )
+        )
+    return out
+
+
+def _semgrep_scan(root: Path) -> list[ScanFinding] | None:
+    bin_path = shutil.which("semgrep")
+    if not bin_path or not RULES_FILE.is_file():
+        return None
+    try:
+        proc = subprocess.run(
+            [
+                bin_path,
+                "scan",
+                "--config",
+                str(RULES_FILE),
+                "--json",
+                "--quiet",
+                str(root),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    raw = proc.stdout.strip()
+    if not raw:
+        return []
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return None
+    results = data.get("results") if isinstance(data, dict) else None
+    if not isinstance(results, list):
+        return []
+    out: list[ScanFinding] = []
+    for item in results:
+        if not isinstance(item, dict):
+            continue
+        start = item.get("start") if isinstance(item.get("start"), dict) else {}
+        path = str(item.get("path") or "")
+        try:
+            rel = str(Path(path).resolve().relative_to(root))
+        except ValueError:
+            rel = path
+        out.append(
+            ScanFinding(
+                rule=str(item.get("check_id") or "semgrep"),
+                path=rel,
+                line=int(start.get("line") or 0),
+                kind="sast",
             )
         )
     return out
@@ -160,7 +216,18 @@ def scan_path(path: str | Path, *, commit_sha: str | None = None) -> ScanReport:
     if not root.is_dir():
         raise FileNotFoundError(root)
     sha = commit_sha or git_commit_sha(root)
+
     gitleaks = _gitleaks_scan(root)
-    if gitleaks is not None:
-        return ScanReport(engine="gitleaks", findings=gitleaks, commit_sha=sha)
-    return ScanReport(engine="builtin", findings=_builtin_scan(root), commit_sha=sha)
+    secret_engine = "gitleaks" if gitleaks is not None else "builtin"
+    secrets = gitleaks if gitleaks is not None else _builtin_scan(root)
+
+    sast = _semgrep_scan(root)
+    sast_engine = "semgrep" if sast is not None else "sast-skipped"
+    sast_findings = sast or []
+
+    engines = f"{secret_engine}+{sast_engine}"
+    return ScanReport(
+        engine=engines,
+        findings=[*secrets, *sast_findings],
+        commit_sha=sha,
+    )

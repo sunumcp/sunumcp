@@ -152,15 +152,20 @@ async def apply_scan_result(session: AsyncSession, payload: ScanResultIn) -> Sca
         return None
 
     sha = payload.commit_sha
-    n = len(payload.findings)
+    n_secret = sum(1 for f in payload.findings if f.kind != "sast")
+    n_sast = sum(1 for f in payload.findings if f.kind == "sast")
+    n = n_secret + n_sast
     short = (sha or "")[:7] or "unknown"
     if payload.ok and n == 0:
         version.status = VersionStatus.published.value
-        version.scan_summary = f"Scan secrets OK ({payload.engine}) sur {short} — 0 secret."
+        version.scan_summary = (
+            f"Scan OK ({payload.engine}) sur {short} — 0 secret, 0 SAST."
+        )
     else:
         version.status = VersionStatus.warning.value
         version.scan_summary = (
-            f"Scan secrets : {n} constat(s) ({payload.engine}) sur {short}."
+            f"Scan ({payload.engine}) sur {short} — "
+            f"{n_secret} secret(s), {n_sast} SAST."
         )
     version.verification = VerificationLevel.scanned.value
     if sha:

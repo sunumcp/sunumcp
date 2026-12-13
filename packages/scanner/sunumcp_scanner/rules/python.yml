@@ -1,0 +1,21 @@
+rules:
+  - id: python-eval
+    languages: [python]
+    message: Avoid eval() on untrusted input.
+    severity: WARNING
+    pattern: eval(...)
+  - id: python-exec
+    languages: [python]
+    message: Avoid exec() on untrusted input.
+    severity: WARNING
+    pattern: exec(...)
+  - id: python-pickle-loads
+    languages: [python]
+    message: pickle.loads can execute arbitrary objects.
+    severity: WARNING
+    pattern: pickle.loads(...)
+  - id: python-subprocess-shell
+    languages: [python]
+    message: subprocess with shell=True is injection-prone.
+    severity: WARNING
+    pattern: subprocess.$F(..., shell=True, ...)
