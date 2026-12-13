@@ -91,6 +91,7 @@ class ScanFindingIn(BaseModel):
     rule: str
     path: str
     line: int = 0
+    kind: str = "secret"
 
 
 class ScanResultIn(BaseModel):

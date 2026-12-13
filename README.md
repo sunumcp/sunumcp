@@ -73,19 +73,18 @@ uv sync
 uv run python server.py
 ```
 
-### Secret scan (writes the badge on the server page)
+### Scan (writes the badge on the server page)
 
-API must be running (Postgres + seed). From the repo root:
+API must be running (Postgres + seed). Secrets (gitleaks or builtin) plus Semgrep
+if `semgrep` is on `PATH`, pinned to `git rev-parse HEAD`.
 
 ```bash
 cd apps/worker
 uv sync
-uv run python -m app.scan_once \
-  --path ../../servers/sn-jours-feries \
-  --server-id sn.jours-feries
+uv run python -m app.scan_once --all-refs
 ```
 
-Uses gitleaks if installed, otherwise a builtin regex engine. The worker has **no** DB access; it posts to `/api/v1/internal/scan-results`.
+The worker has **no** DB access; it posts to `/api/v1/internal/scan-results`.
 
 ## Architecture
 
