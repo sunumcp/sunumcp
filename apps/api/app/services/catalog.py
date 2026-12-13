@@ -11,6 +11,7 @@ from sqlalchemy.orm import selectinload
 from app.models.orm import FeatureRequest, Server, ServerVersion, Tool
 from app.models.schemas import (
     RequestOut,
+    ScanCheckOut,
     ScanResultIn,
     ScanResultOut,
     ServerDetail,
@@ -161,21 +162,19 @@ async def apply_scan_result(session: AsyncSession, payload: ScanResultIn) -> Sca
         return None
 
     sha = payload.commit_sha
-    n_secret = sum(1 for f in payload.findings if f.kind != "sast")
+    n_secret = sum(1 for f in payload.findings if f.kind == "secret")
     n_sast = sum(1 for f in payload.findings if f.kind == "sast")
-    n = n_secret + n_sast
+    n_deps = sum(1 for f in payload.findings if f.kind == "deps")
     short = (sha or "")[:7] or "unknown"
-    if payload.ok and n == 0:
+    checks = [c.model_dump() for c in payload.checks]
+    version.scan_checks = checks or None
+    bits = [f"{n_secret} secret(s)", f"{n_sast} SAST", f"{n_deps} deps HIGH/CRIT"]
+    if payload.ok:
         version.status = VersionStatus.published.value
-        version.scan_summary = (
-            f"Scan OK ({payload.engine}) sur {short} — 0 secret, 0 SAST."
-        )
+        version.scan_summary = f"Scan OK ({payload.engine}) sur {short} — " + ", ".join(bits) + "."
     else:
         version.status = VersionStatus.warning.value
-        version.scan_summary = (
-            f"Scan ({payload.engine}) sur {short} — "
-            f"{n_secret} secret(s), {n_sast} SAST."
-        )
+        version.scan_summary = f"Scan ({payload.engine}) sur {short} — " + ", ".join(bits) + "."
     version.verification = VerificationLevel.scanned.value
     if sha:
         version.commit_sha = sha
@@ -188,6 +187,24 @@ async def apply_scan_result(session: AsyncSession, payload: ScanResultIn) -> Sca
         scan_summary=version.scan_summary or "",
         commit_sha=version.commit_sha,
     )
+
+
+def _scan_checks_out(raw: object) -> list[ScanCheckOut]:
+    if not isinstance(raw, list):
+        return []
+    out: list[ScanCheckOut] = []
+    for item in raw:
+        if not isinstance(item, dict) or not item.get("id"):
+            continue
+        out.append(
+            ScanCheckOut(
+                id=str(item["id"]),
+                engine=str(item.get("engine") or ""),
+                status=str(item.get("status") or "skipped"),
+                finding_count=int(item.get("finding_count") or 0),
+            )
+        )
+    return out
 
 
 def _to_summary(server: Server, version: ServerVersion) -> ServerSummary:
@@ -225,4 +242,5 @@ def _to_detail(server: Server, version: ServerVersion) -> ServerDetail:
             for t in version.tools
         ],
         scan_summary=version.scan_summary,
+        scan_checks=_scan_checks_out(version.scan_checks),
     )

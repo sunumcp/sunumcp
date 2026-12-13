@@ -1,0 +1,9 @@
+title = "sunumcp"
+
+[allowlist]
+paths = [
+  '''(^|/)\.venv/''',
+  '''(^|/)node_modules/''',
+  '''(^|/)__pycache__/''',
+  '''(^|/)\.next/''',
+]

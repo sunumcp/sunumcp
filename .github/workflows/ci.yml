@@ -42,6 +42,42 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install gitleaks, semgrep, trivy
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v8.24.0/gitleaks_8.24.0_linux_x64.tar.gz" \
+            | tar -xz -C "$HOME/.local/bin" gitleaks
+          python -m pip install --user --quiet semgrep
+          curl -sSL "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz" \
+            | tar -xz -C "$HOME/.local/bin" trivy
+          chmod +x "$HOME/.local/bin/gitleaks" "$HOME/.local/bin/trivy"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          test -x "$HOME/.local/bin/gitleaks"
+          test -x "$HOME/.local/bin/trivy"
+          command -v semgrep >/dev/null || test -x "$HOME/.local/bin/semgrep"
       - run: uv sync --extra dev
       - run: uvx ruff check sunumcp_scanner tests
       - run: uv run pytest
+      - name: Scan hub reference servers
+        working-directory: packages/scanner
+        run: |
+          uv run python - <<'PY'
+          from pathlib import Path
+          from sunumcp_scanner import scan_path
+
+          root = Path("../..").resolve()
+          failed = False
+          for rel in ("servers/sn-jours-feries", "servers/sn-prayer-times"):
+              report = scan_path(root / rel)
+              print(rel, report.engine, report.ok, [(c.id, c.status, c.finding_count) for c in report.checks])
+              for check in report.checks:
+                  if check.id in {"secrets", "sast"} and check.status == "failed":
+                      failed = True
+          if failed:
+              raise SystemExit(1)
+          PY

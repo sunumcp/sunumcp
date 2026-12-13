@@ -46,11 +46,19 @@ class ServerSummary(BaseModel):
     updated_at: datetime | None = None
 
 
+class ScanCheckOut(BaseModel):
+    id: str
+    engine: str
+    status: str
+    finding_count: int = 0
+
+
 class ServerDetail(ServerSummary):
     repository: str | None = None
     version: str | None = None
     tools: list[ToolOut] = Field(default_factory=list)
     scan_summary: str | None = None
+    scan_checks: list[ScanCheckOut] = Field(default_factory=list)
 
 
 class SearchResponse(BaseModel):
@@ -94,12 +102,20 @@ class ScanFindingIn(BaseModel):
     kind: str = "secret"
 
 
+class ScanCheckIn(BaseModel):
+    id: str
+    engine: str
+    status: str
+    finding_count: int = 0
+
+
 class ScanResultIn(BaseModel):
     server_id: str
     engine: str
     ok: bool
     commit_sha: str | None = None
     findings: list[ScanFindingIn] = Field(default_factory=list)
+    checks: list[ScanCheckIn] = Field(default_factory=list)
 
 
 class ScanResultOut(BaseModel):

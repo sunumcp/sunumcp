@@ -3,6 +3,38 @@
 import { useEffect, useMemo, useState } from "react";
 import { getSandbox, startSandbox, type ServerDetail, type ServerTool } from "@/lib/api";
 
+type CheckStatus = "ok" | "failed" | "skipped" | "pending";
+
+function securityRows(server: ServerDetail): Array<{ label: string; detail: string; status: CheckStatus }> {
+  const byId = Object.fromEntries((server.scan_checks ?? []).map((c) => [c.id, c]));
+  const row = (id: string, label: string, engineLabel: string) => {
+    const c = byId[id];
+    const status: CheckStatus =
+      c?.status === "ok" || c?.status === "failed" || c?.status === "skipped" ? c.status : "pending";
+    const engine = c?.engine && c.engine !== "sast-skipped" && c.engine !== "deps-skipped" ? c.engine : engineLabel;
+    let detail = engine;
+    if (status === "failed") detail = `${engine} · ${c?.finding_count ?? 0}`;
+    else if (status === "skipped") detail = `${engineLabel} · non exécuté`;
+    else if (status === "pending") detail = "en attente d’un scan";
+    return { label, detail, status };
+  };
+  return [
+    row("secrets", "Aucun secret dans le code", "gitleaks"),
+    row("sast", "Aucun motif de code dangereux", "Semgrep"),
+    row("deps", "Dépendances (HIGH / CRITICAL)", "Trivy"),
+    {
+      label: "Démarre et liste ses outils en conteneur isolé",
+      detail: "Sonde MCP · pas encore",
+      status: "pending",
+    },
+    {
+      label: "Code et éditeur relus",
+      detail: "Modérateur",
+      status: server.verification === "verified" ? "ok" : "pending",
+    },
+  ];
+}
+
 function schemaTypeLabel(type?: string, name?: string) {
   if (name === "date" || type === "date") return "AAAA-MM-JJ";
   if (type === "integer" || type === "number") return "entier";
@@ -41,14 +73,6 @@ function toolVisual(name: string) {
     icon: "M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 14l2 2 4-4",
   };
 }
-
-const CHECKS = [
-  { label: "Aucun secret dans le code", detail: "gitleaks", ok: true },
-  { label: "Aucun motif de code dangereux", detail: "Semgrep", ok: true },
-  { label: "Dépendances vérifiées", detail: "Trivy", ok: true },
-  { label: "Démarre et liste ses outils en conteneur isolé", detail: "Sonde MCP", ok: true },
-  { label: "Code et éditeur relus", detail: "Modérateur", ok: true },
-];
 
 export function ServerDetailTabs({ server }: { server: ServerDetail }) {
   const [tab, setTab] = useState<"outils" | "essayer" | "securite">("outils");
@@ -294,31 +318,40 @@ export function ServerDetailTabs({ server }: { server: ServerDetail }) {
             {server.scan_summary ? ` · ${server.scan_summary}` : null}
           </span>
           <div className="overflow-hidden rounded-[18px] border border-[var(--sunumcp-line)]">
-            {CHECKS.map((c, i) => (
-              <div
-                key={c.label}
-                className="flex items-center gap-3.5 px-5 py-4"
-                style={{ borderTop: i ? "1px solid #EDF1EE" : "0" }}
-              >
-                <span
-                  className="inline-flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full"
-                  style={{ background: c.ok ? "#E2F1EA" : "#FDF3E1" }}
+            {securityRows(server).map((c, i) => {
+              const ok = c.status === "ok";
+              const failed = c.status === "failed";
+              return (
+                <div
+                  key={c.label}
+                  className="flex items-center gap-3.5 px-5 py-4"
+                  style={{ borderTop: i ? "1px solid #EDF1EE" : "0" }}
                 >
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke={c.ok ? "#0E5A43" : "#8A5E0A"}
-                    strokeWidth="3"
+                  <span
+                    className="inline-flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full"
+                    style={{
+                      background: ok ? "#E2F1EA" : failed ? "#FBEBDD" : "#EDF1EE",
+                    }}
                   >
-                    <path d={c.ok ? "M5 12l5 5 9-10" : "M12 7v6M12 17h.01"} strokeLinecap="round" />
-                  </svg>
-                </span>
-                <span className="flex-1 text-[15px] font-semibold">{c.label}</span>
-                <span className="text-[13px] text-[var(--sunumcp-muted-2)]">{c.detail}</span>
-              </div>
-            ))}
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke={ok ? "#0E5A43" : failed ? "#9A4521" : "#6B7A73"}
+                      strokeWidth="3"
+                    >
+                      <path
+                        d={ok ? "M5 12l5 5 9-10" : failed ? "M12 7v6M12 17h.01" : "M5 12h14"}
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <span className="flex-1 text-[15px] font-semibold">{c.label}</span>
+                  <span className="text-[13px] text-[var(--sunumcp-muted-2)]">{c.detail}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

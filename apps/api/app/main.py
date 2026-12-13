@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from redis.exceptions import RedisError
+from sqlalchemy import text
 
 from app.config import get_settings
 from app.db import Base, SessionLocal, engine
@@ -20,6 +21,7 @@ async def lifespan(_app: FastAPI):
     # Production: prefer `alembic upgrade head` then seed once.
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        await conn.execute(text("ALTER TABLE versions ADD COLUMN IF NOT EXISTS scan_checks JSONB"))
     async with SessionLocal() as session:
         result = await seed_if_empty(session)
         print(f"[sunumcp] seed: {result}")
