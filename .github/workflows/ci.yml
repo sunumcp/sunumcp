@@ -42,6 +42,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install gitleaks, semgrep, trivy
+        run: |
+          set -euo pipefail
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v8.24.0/gitleaks_8.24.0_linux_x64.tar.gz" \
+            | tar -xz -C /usr/local/bin gitleaks
+          python -m pip install --quiet semgrep
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \
+            | sh -s -- -b /usr/local/bin v0.66.0
+          gitleaks version
+          semgrep --version
+          trivy --version
       - run: uv sync --extra dev
       - run: uvx ruff check sunumcp_scanner tests
       - run: uv run pytest
+      - name: Scan hub reference servers
+        working-directory: packages/scanner
+        run: |
+          uv run python - <<'PY'
+          from pathlib import Path
+          from sunumcp_scanner import scan_path
+
+          root = Path("../..").resolve()
+          failed = False
+          for rel in ("servers/sn-jours-feries", "servers/sn-prayer-times"):
+              report = scan_path(root / rel)
+              print(rel, report.engine, report.ok, [(c.id, c.status, c.finding_count) for c in report.checks])
+              for check in report.checks:
+                  if check.id in {"secrets", "sast"} and check.status == "failed":
+                      failed = True
+          if failed:
+              raise SystemExit(1)
+          PY

@@ -26,12 +26,20 @@ export type ServerTool = {
   };
 };
 
+export type ScanCheck = {
+  id: string;
+  engine: string;
+  status: "ok" | "failed" | "skipped" | "pending" | string;
+  finding_count: number;
+};
+
 export type ServerDetail = ServerSummary & {
   repository?: string | null;
   version?: string | null;
   remote_url?: string | null;
   tools: ServerTool[];
   scan_summary?: string | null;
+  scan_checks?: ScanCheck[];
 };
 
 export type InstallConfig = {
@@ -133,6 +141,16 @@ export async function getServer(id: string): Promise<ServerDetail> {
     version: typeof raw.version === "string" ? raw.version : null,
     remote_url: typeof raw.remote_url === "string" ? raw.remote_url : null,
     scan_summary: typeof raw.scan_summary === "string" ? raw.scan_summary : null,
+    scan_checks: Array.isArray(raw.scan_checks)
+      ? raw.scan_checks
+          .filter((c): c is Record<string, unknown> => Boolean(c) && typeof c === "object")
+          .map((c) => ({
+            id: String(c.id ?? ""),
+            engine: String(c.engine ?? ""),
+            status: String(c.status ?? "skipped"),
+            finding_count: typeof c.finding_count === "number" ? c.finding_count : 0,
+          }))
+      : [],
     tools: toolsRaw.map((t) => {
       const tool = t as Record<string, unknown>;
       return {

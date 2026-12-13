@@ -71,6 +71,7 @@ class ServerVersion(Base):
     status: Mapped[str] = mapped_column(String(32), default="published")  # pending|published|warning|refused
     verification: Mapped[str] = mapped_column(String(32), default="scanned")  # none|scanned|verified
     scan_summary: Mapped[str | None] = mapped_column(Text)
+    scan_checks: Mapped[list | None] = mapped_column(JsonType, default=None)
     is_latest: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 

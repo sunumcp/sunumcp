@@ -75,8 +75,9 @@ uv run python server.py
 
 ### Scan (writes the badge on the server page)
 
-API must be running (Postgres + seed). Secrets (gitleaks or builtin) plus Semgrep
-if `semgrep` is on `PATH`, pinned to `git rev-parse HEAD`.
+API must be running (Postgres + seed). Secrets (gitleaks or builtin), Semgrep
+if `semgrep` is on `PATH`, Trivy `fs` if `trivy` is on `PATH`, pinned to
+`git rev-parse HEAD`. The security tab shows skipped checks instead of a fake pass.
 
 ```bash
 # Redis must be up (compose). Then the worker consumes queues:
