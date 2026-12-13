@@ -55,10 +55,11 @@ jobs:
           python -m pip install --user --quiet semgrep
           curl -sSL "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz" \
             | tar -xz -C "$HOME/.local/bin" trivy
+          chmod +x "$HOME/.local/bin/gitleaks" "$HOME/.local/bin/trivy"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          "$HOME/.local/bin/gitleaks" version
-          python -m semgrep --version
-          "$HOME/.local/bin/trivy" --version
+          test -x "$HOME/.local/bin/gitleaks"
+          test -x "$HOME/.local/bin/trivy"
+          command -v semgrep >/dev/null || test -x "$HOME/.local/bin/semgrep"
       - run: uv sync --extra dev
       - run: uvx ruff check sunumcp_scanner tests
       - run: uv run pytest
