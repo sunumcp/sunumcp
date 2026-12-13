@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from redis.exceptions import RedisError
 
 from app.config import get_settings
 from app.db import Base, SessionLocal, engine
@@ -27,7 +28,7 @@ async def lifespan(_app: FastAPI):
             for server_id, path in jobs:
                 await queue.enqueue_scan(server_id=server_id, path=path)
             print(f"[sunumcp] queued {len(jobs)} hub scan job(s)")
-        except Exception as exc:
+        except (OSError, RedisError) as exc:
             print(f"[sunumcp] scan queue skipped: {exc}")
     yield
     await engine.dispose()

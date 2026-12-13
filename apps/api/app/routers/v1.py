@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from redis.exceptions import RedisError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
@@ -107,7 +108,7 @@ async def enqueue_scan(server_id: str, db: AsyncSession = Depends(get_db)) -> Sc
         raise HTTPException(status_code=422, detail="V1 scan queue is limited to hub-hosted servers")
     try:
         await queue.enqueue_scan(server_id=detail.id, path=detail.repository)
-    except Exception as exc:
+    except (OSError, RedisError) as exc:
         raise HTTPException(status_code=503, detail=f"Redis unavailable: {exc}") from exc
     return ScanQueuedOut(server_id=detail.id)
 
@@ -141,7 +142,7 @@ async def sandbox_session(
                 "arguments": payload.arguments,
             },
         )
-    except Exception as exc:
+    except (OSError, RedisError) as exc:
         raise HTTPException(status_code=503, detail=f"Redis unavailable: {exc}") from exc
     return SandboxSessionOut(id=session_id, status="queued", tool=payload.tool)
 
