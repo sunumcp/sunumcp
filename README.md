@@ -82,6 +82,7 @@ uv run python server.py
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) — `feat/` branches, squash PRs into `main`.  
+[Code of conduct](CODE_OF_CONDUCT.md) · [Accessibility](ACCESSIBILITY.md)  
 Vulnerabilities: [SECURITY.md](SECURITY.md) (not public issues).
 
 ## License
