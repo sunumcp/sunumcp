@@ -1,25 +1,25 @@
-# Contribuer à SunuMCP
+# Contributing to SunuMCP
 
-On travaille en **GitHub Flow** : une branche, une PR vers `main`.
+**GitHub Flow:** one branch, one PR into `main`.
 
 ## Branches
 
 ```bash
 git checkout main
 git pull
-git checkout -b feat/ma-change
+git checkout -b feat/my-change
 ```
 
-| Préfixe | Usage |
-|---------|--------|
-| `feat/` | nouvelle capacité |
+| Prefix | Use |
+|--------|-----|
+| `feat/` | new capability |
 | `fix/` | bug |
 | `docs/` | documentation |
-| `chore/` | tooling, deps, bricolage |
+| `chore/` | tooling, deps, housekeeping |
 
 ## Commits
 
-[Conventional Commits](https://www.conventionalcommits.org/) : `type(scope): résumé en anglais`
+[Conventional Commits](https://www.conventionalcommits.org/) in English: `type(scope): summary`
 
 ```
 feat(portal): show license on catalogue cards
@@ -27,23 +27,25 @@ fix(api): return updated_at on search
 docs: add security policy
 ```
 
-Types utiles : `feat`, `fix`, `docs`, `chore`, `refactor`.  
-Scopes : `portal`, `api`, `worker`, `servers`.
+Types: `feat`, `fix`, `docs`, `chore`, `refactor`.  
+Scopes: `portal`, `api`, `worker`, `servers`.
 
-Une PR = **un** sujet. Le merge est en **squash** : le titre de la PR devient le commit sur `main` — soigne-le (`feat(api): …`).
+One PR = one topic. Merges are **squash**: the PR title becomes the `main` commit — use `feat(api): …`.
 
-## PR
+## Pull requests
 
-1. Pousse la branche, ouvre une PR vers `main` (le formulaire est pré-rempli)
-2. Décris le *pourquoi* (pas un dump de diff)
-3. Pas de `.env`, secrets, ni `node_modules` / `.next`
-4. La CI (`portal-lint`, `api-lint`) doit être verte
-5. Un maintainer squash-merge
+1. Push the branch, open a PR against `main` (template is pre-filled)
+2. Explain *why* (not a diff dump)
+3. No `.env`, secrets, `node_modules`, or `.next`
+4. CI (`portal-lint`, `api-lint`) must be green
+5. A maintainer squash-merges
 
-## Dev local
+The public **UI stays French**. Repo docs and PR titles stay **English**.
 
-Voir le [README](README.md) (Postgres, API, portail). Un seul `npm run dev` à la fois ; `npm run dev:clean` si le portail 500.
+## Local dev
 
-## Comportement
+See the [README](README.md) (Postgres, API, portal). One `npm run dev` at a time; `npm run dev:clean` if the portal 500s.
 
-Pas de scrape agressif, pas de code d’exploit dans les PRs, pas de données personnelles dans le seed.
+## Conduct
+
+No aggressive scraping, no exploit code in PRs, no personal data in seed.

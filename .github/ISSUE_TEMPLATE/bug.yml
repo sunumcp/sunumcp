@@ -1,23 +1,23 @@
 name: Bug
-description: Quelque chose ne marche pas
+description: Something is broken
 title: "fix: "
 labels: ["bug"]
 body:
   - type: textarea
     id: what
     attributes:
-      label: Comportement
-      description: Qu’est-ce qui se passe, vs. ce qui devrait se passer.
+      label: What happens
+      description: Actual vs expected.
     validations:
       required: true
   - type: textarea
     id: repro
     attributes:
-      label: Reproduire
-      description: Étapes, URL, navigateur / client MCP.
+      label: Reproduce
+      description: Steps, URL, browser / MCP client.
     validations:
       required: true
   - type: markdown
     attributes:
       value: |
-        Une **faille de sécurité** → [rapport privé](https://github.com/sunumcp/sunumcp/security/advisories/new), pas ici.
+        A **security** issue → [private advisory](https://github.com/sunumcp/sunumcp/security/advisories/new), not here.

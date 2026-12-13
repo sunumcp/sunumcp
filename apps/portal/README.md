@@ -1,10 +1,10 @@
-# Portail SunuMCP
+# SunuMCP portal
 
-UI publique du registre ([Next.js 15](https://nextjs.org) + Tailwind).
+Public registry UI ([Next.js 15](https://nextjs.org) + Tailwind). Copy is **French**; this README is English.
 
-## Lancer
+## Run
 
-Prérequis : API sur `http://localhost:8000` (voir le README racine).
+Requires the API at `http://localhost:8000` (see the root README).
 
 ```bash
 # apps/portal/.env.local
@@ -14,11 +14,11 @@ npm install
 npm run dev
 ```
 
-Ouvre [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000).
 
-Un seul `npm run dev` à la fois. Ne pas lancer `npm run build` pendant qu’il tourne.
+One `npm run dev` at a time. Do not run `npm run build` while it is running.
 
-Si **Internal Server Error** / chunks Turbopack manquants :
+If you get an **Internal Server Error** / missing Turbopack chunks:
 
 ```bash
 npm run dev:clean
@@ -26,13 +26,13 @@ npm run dev:clean
 
 ## Routes
 
-| Chemin | Page |
-|--------|------|
-| `/` | Accueil |
+| Path | Page |
+|------|------|
+| `/` | Home |
 | `/catalogue` | Catalogue |
-| `/servers/[id]` | Fiche serveur |
-| `/publier` | Publication |
-| `/demandes` | Demandes communautaires |
-| `/docs` | Documentation |
+| `/servers/[id]` | Server page |
+| `/publier` | Publish |
+| `/demandes` | Community requests |
+| `/docs` | Docs |
 
-`NEXT_PUBLIC_API_URL` pointe vers l’API métier (`apps/api`).
+`NEXT_PUBLIC_API_URL` points at the product API (`apps/api`).

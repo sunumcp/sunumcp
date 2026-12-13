@@ -1,5 +1,5 @@
 # sunumcp-scanner
 
-Règles de scan (gitleaks, Semgrep, Trivy, Syft) + classifieur de descriptions d’outils.
+Scan rules (gitleaks, Semgrep, Trivy, Syft) plus a classifier for tool descriptions.
 
-Exécuté uniquement sur la machine B.
+Runs only on machine B.

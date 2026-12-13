@@ -1,5 +1,5 @@
 # sunumcp-sdk
 
-Aides Python pour écrire un serveur MCP compatible SunuMCP (templates FastMCP, conventions `server.json`).
+Python helpers for writing a SunuMCP-compatible MCP server (FastMCP templates, `server.json` conventions).
 
-Stub V1 — contenu à enrichir.
+V1 stub — to be filled in.
