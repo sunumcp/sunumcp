@@ -77,6 +77,11 @@ uv run python server.py
 - **Machine B** : workers scan + sandbox (aucun accès DB)
 - Voir `docs/architecture-v1.md`
 
+## Contribuer
+
+[CONTRIBUTING.md](CONTRIBUTING.md) — branches `feat/` → PR squash vers `main`.  
+Failles : [SECURITY.md](SECURITY.md) (pas les issues publiques).
+
 ## Licence
 
 [MIT](LICENSE)
