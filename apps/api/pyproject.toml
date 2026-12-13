@@ -36,3 +36,10 @@ packages = ["app"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+
+[tool.ruff.lint]
+# FastAPI: Depends() in defaults is the documented pattern
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]

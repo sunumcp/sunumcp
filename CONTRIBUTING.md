@@ -34,10 +34,11 @@ Une PR = **un** sujet. Le merge est en **squash** : le titre de la PR devient le
 
 ## PR
 
-1. Pousse la branche, ouvre une PR vers `main`
+1. Pousse la branche, ouvre une PR vers `main` (le formulaire est pré-rempli)
 2. Décris le *pourquoi* (pas un dump de diff)
 3. Pas de `.env`, secrets, ni `node_modules` / `.next`
-4. Un maintainer merge
+4. La CI (`portal-lint`, `api-lint`) doit être verte
+5. Un maintainer squash-merge
 
 ## Dev local
 
