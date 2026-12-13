@@ -79,4 +79,4 @@ uv run python server.py
 
 ## Licence
 
-À définir (gouvernance ouverte — question ouverte du projet).
+[MIT](LICENSE)
