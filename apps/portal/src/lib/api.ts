@@ -157,6 +157,39 @@ export async function getInstall(id: string, client = "cursor"): Promise<Install
   return res.json();
 }
 
+export type SandboxSession = {
+  id: string;
+  status: string;
+  tool?: string | null;
+  result?: unknown;
+  error?: string | null;
+};
+
+export async function startSandbox(
+  serverId: string,
+  tool: string,
+  arguments_: Record<string, unknown>,
+): Promise<SandboxSession> {
+  const res = await fetch(`${API_URL}/api/v1/sandbox/sessions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ server_id: serverId, tool, arguments: arguments_ }),
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(text || "Sandbox start failed");
+  }
+  return res.json();
+}
+
+export async function getSandbox(id: string): Promise<SandboxSession> {
+  const res = await fetch(`${API_URL}/api/v1/sandbox/sessions/${encodeURIComponent(id)}`, {
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Sandbox session not found");
+  return res.json();
+}
+
 export async function listRequests() {
   const res = await fetch(`${API_URL}/api/v1/requests`, { next: { revalidate: 60 } });
   if (!res.ok) return [];

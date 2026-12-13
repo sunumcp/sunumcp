@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import type { ServerDetail, ServerTool } from "@/lib/api";
+import { useEffect, useMemo, useState } from "react";
+import { getSandbox, startSandbox, type ServerDetail, type ServerTool } from "@/lib/api";
 
 function schemaTypeLabel(type?: string, name?: string) {
   if (name === "date" || type === "date") return "AAAA-MM-JJ";
@@ -53,11 +53,80 @@ const CHECKS = [
 export function ServerDetailTabs({ server }: { server: ServerDetail }) {
   const [tab, setTab] = useState<"outils" | "essayer" | "securite">("outils");
   const [focus, setFocus] = useState(server.tools[0]?.name ?? "");
+  const [argValues, setArgValues] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [response, setResponse] = useState<string>('{\n  "status": "idle"\n}');
+  const [responseLabel, setResponseLabel] = useState("sandbox");
   const active = server.tools.find((t) => t.name === focus) ?? server.tools[0];
   const params = useMemo(() => {
     if (!active) return [];
     return Object.entries(active.input_schema?.properties ?? {});
   }, [active]);
+  const canTry = Boolean(server.hosted_by_hub) && Boolean(active?.read_only);
+
+  useEffect(() => {
+    if (!sessionId) return;
+    let stop = false;
+    const tick = async () => {
+      try {
+        const s = await getSandbox(sessionId);
+        if (stop) return;
+        if (s.status === "queued") {
+          setResponseLabel("sandbox · file");
+          setResponse(JSON.stringify({ status: "queued", id: s.id }, null, 2));
+          return;
+        }
+        setSessionId(null);
+        setBusy(false);
+        if (s.status === "ok") {
+          setResponseLabel("sandbox · ok");
+          setResponse(JSON.stringify(s.result ?? s, null, 2));
+        } else {
+          setResponseLabel("sandbox · erreur");
+          setResponse(JSON.stringify({ status: s.status, error: s.error }, null, 2));
+        }
+      } catch (err) {
+        if (stop) return;
+        setSessionId(null);
+        setBusy(false);
+        setResponseLabel("sandbox · erreur");
+        setResponse(JSON.stringify({ error: String(err) }, null, 2));
+      }
+    };
+    const id = window.setInterval(tick, 700);
+    void tick();
+    return () => {
+      stop = true;
+      window.clearInterval(id);
+    };
+  }, [sessionId]);
+
+  async function launch() {
+    if (!active || !canTry || busy) return;
+    const args: Record<string, unknown> = {};
+    for (const [name, spec] of params) {
+      const raw =
+        argValues[name] ??
+        (name === "date" || name === "date_str" ? "2026-04-04" : name === "year" ? "2026" : "");
+      if (spec?.type === "integer" || spec?.type === "number") {
+        args[name] = raw === "" ? 0 : Number(raw);
+      } else {
+        args[name] = raw;
+      }
+    }
+    setBusy(true);
+    setResponseLabel("sandbox · file");
+    setResponse(JSON.stringify({ status: "queued" }, null, 2));
+    try {
+      const s = await startSandbox(server.id, active.name, args);
+      setSessionId(s.id);
+    } catch (err) {
+      setBusy(false);
+      setResponseLabel("sandbox · erreur");
+      setResponse(JSON.stringify({ error: String(err) }, null, 2));
+    }
+  }
 
   const tabs = [
     { id: "outils" as const, label: "Outils", count: server.tools.length },
@@ -175,34 +244,32 @@ export function ServerDetailTabs({ server }: { server: ServerDetail }) {
                 {name}
                 <input
                   type="text"
-                  defaultValue={name === "date" ? "2027-04-04" : ""}
+                  value={argValues[name] ?? (name === "date" || name === "date_str" ? "2026-04-04" : name === "year" ? "2026" : "")}
+                  onChange={(e) => setArgValues((prev) => ({ ...prev, [name]: e.target.value }))}
                   className="rounded-[10px] border border-[var(--sunumcp-line-2)] bg-white px-3 py-2.5 font-[family-name:var(--font-mono)] text-sm"
                 />
               </label>
             ))}
             <button
               type="button"
-              disabled
-              className="inline-flex items-center gap-2 rounded-[10px] bg-[var(--sunumcp-green)] px-[18px] py-3 text-sm font-bold text-white opacity-60"
+              disabled={!canTry || busy}
+              onClick={() => void launch()}
+              className="inline-flex items-center gap-2 rounded-[10px] bg-[var(--sunumcp-green)] px-[18px] py-3 text-sm font-bold text-white disabled:opacity-60"
               style={{ color: "#ffffff" }}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF">
                 <path d="M7 4l13 8-13 8z" />
               </svg>
-              Lancer l&apos;appel
+              {busy ? "En file…" : "Lancer l'appel"}
             </button>
           </div>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-xs font-semibold text-[var(--sunumcp-muted-2)]">
               <span className="tracking-[0.06em]">RÉPONSE</span>
-              <span className="text-[var(--sunumcp-green)]">sandbox · bientôt</span>
+              <span className="text-[var(--sunumcp-green)]">{responseLabel}</span>
             </div>
-            <pre className="m-0 overflow-x-auto rounded-xl bg-[var(--sunumcp-ink)] px-[18px] py-4 font-[family-name:var(--font-mono)] text-[13px] leading-relaxed text-[#CFE3DA]">
-              {"{\n  "}
-              <span style={{ color: "#F2B48F" }}>&quot;status&quot;</span>
-              {": "}
-              <span style={{ color: "#9FD8C0" }}>&quot;queued&quot;</span>
-              {"\n}"}
+            <pre className="m-0 overflow-x-auto whitespace-pre-wrap rounded-xl bg-[var(--sunumcp-ink)] px-[18px] py-4 font-[family-name:var(--font-mono)] text-[13px] leading-relaxed text-[#CFE3DA]">
+              {response}
             </pre>
           </div>
           <span className="inline-flex items-center gap-1.5 text-[13px] text-[var(--sunumcp-muted-2)]">
@@ -210,7 +277,9 @@ export function ServerDetailTabs({ server }: { server: ServerDetail }) {
               <rect x="5" y="11" width="14" height="10" rx="2" />
               <path d="M8 11V7a4 4 0 0 1 8 0v4" />
             </svg>
-            Lecture seule, 60 appels par minute. Connectez-vous avec GitHub pour lancer un appel.
+            {canTry
+              ? "Lecture seule, file Redis → worker (machine B). Pas de secrets utilisateur."
+              : "Sandbox V1 : serveurs de référence hub, outils lecture seule."}
           </span>
         </div>
       )}
