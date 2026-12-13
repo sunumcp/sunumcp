@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date as Date
 
 from mcp.server.fastmcp import FastMCP
 
@@ -25,18 +25,18 @@ FIXED: dict[tuple[int, int], str] = {
 }
 
 # Approximate / illustrative movable notes for 2026 (update yearly; not authoritative).
-MOVABLE_2026: dict[date, str] = {
-    date(2026, 3, 20): "Korité (indicatif)",
-    date(2026, 5, 27): "Tabaski (indicatif)",
-    date(2026, 8, 26): "Tamkharit (indicatif)",
-    date(2026, 9, 4): "Magal de Touba (indicatif)",
+MOVABLE_2026: dict[Date, str] = {
+    Date(2026, 3, 20): "Korité (indicatif)",
+    Date(2026, 5, 27): "Tabaski (indicatif)",
+    Date(2026, 8, 26): "Tamkharit (indicatif)",
+    Date(2026, 9, 4): "Magal de Touba (indicatif)",
 }
 
 
 def _holidays_for_year(year: int) -> list[dict]:
     items = [
         {
-            "date": date(year, m, d).isoformat(),
+            "date": Date(year, m, d).isoformat(),
             "name": name,
             "kind": "fixed",
         }
@@ -61,9 +61,9 @@ def list_holidays(year: int) -> dict:
 
 
 @mcp.tool()
-def is_holiday(date_str: str) -> dict:
+def is_holiday(date: str) -> dict:
     """Indique si une date YYYY-MM-DD est un jour férié au Sénégal."""
-    d = date.fromisoformat(date_str)
+    d = Date.fromisoformat(date)
     holidays = {h["date"]: h for h in _holidays_for_year(d.year)}
     hit = holidays.get(d.isoformat())
     return {

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date as Date, datetime
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -37,7 +37,7 @@ def _normalize_city(city: str) -> str:
 
 
 @mcp.tool()
-def get_prayer_times(city: str, date_str: str | None = None) -> dict:
+def get_prayer_times(city: str, date: str | None = None) -> dict:
     """Horaires du jour pour une ville sénégalaise (ex. Dakar, Touba)."""
     key = _normalize_city(city)
     if key not in CITIES:
@@ -46,7 +46,7 @@ def get_prayer_times(city: str, date_str: str | None = None) -> dict:
             "supported": sorted(CITIES.keys()),
         }
     lat, lon = CITIES[key]
-    day = date.fromisoformat(date_str) if date_str else datetime.now(TZ).date()
+    day = Date.fromisoformat(date) if date else datetime.now(TZ).date()
     url = f"https://api.aladhan.com/v1/timings/{day.strftime('%d-%m-%Y')}"
     params = {"latitude": lat, "longitude": lon, "method": METHOD_MWL}
     with httpx.Client(timeout=15.0) as client:
