@@ -48,4 +48,6 @@ See the [README](README.md) (Postgres, API, portal). One `npm run dev` at a time
 
 ## Conduct
 
-No aggressive scraping, no exploit code in PRs, no personal data in seed.
+Follow the [Code of Conduct](CODE_OF_CONDUCT.md). No aggressive scraping, no
+exploit code in PRs, no personal data in seed. Accessibility barriers: see
+[ACCESSIBILITY.md](ACCESSIBILITY.md).
