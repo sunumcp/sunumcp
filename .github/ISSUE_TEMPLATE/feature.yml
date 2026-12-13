@@ -1,19 +1,19 @@
-name: Idée / feature
-description: Une capacité V1 du registre
+name: Feature
+description: A V1 registry capability
 title: "feat: "
 labels: ["enhancement"]
 body:
   - type: textarea
     id: need
     attributes:
-      label: Besoin
-      description: Qui en a besoin, et pourquoi (pas une spec de 4 pages).
+      label: Need
+      description: Who needs this, and why (not a four-page spec).
     validations:
       required: true
   - type: textarea
     id: v1
     attributes:
-      label: Dans le périmètre V1 ?
-      description: Catalogue / scan / sandbox / install / publish. Hors V1 = skills, agents, paiements, gateway OAuth.
+      label: In V1 scope?
+      description: Catalogue / scan / sandbox / install / publish. Out of V1 = skills, agents, payments, OAuth gateway.
     validations:
       required: true

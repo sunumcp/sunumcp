@@ -1,5 +1,5 @@
-# Registre MCP officiel
+# Official MCP registry
 
-Configuration et déploiement du registre open source MCP (Go), auto-hébergé sur la machine A.
+Config and deploy of the open-source MCP registry (Go), self-hosted on machine A.
 
-À brancher en V1.1 — synchronisation push/pull avec le registre mondial.
+Wired in V1.1 — push/pull sync with the global registry.

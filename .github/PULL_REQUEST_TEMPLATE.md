@@ -1,13 +1,13 @@
-## Pourquoi
+## Why
 
-<!-- 1–3 phrases. Pas un dump de diff. -->
+<!-- 1–3 sentences. Not a diff dump. -->
 
-## Comment tester
+## How to test
 
 - [ ] …
 
 ## Checklist
 
-- [ ] Titre en conventional commit (`feat(portal): …` / `fix(api): …` / `docs: …`)
-- [ ] Pas de `.env`, secrets, `node_modules`, `.next`
-- [ ] Un seul sujet par PR
+- [ ] Conventional-commit title (`feat(portal): …` / `fix(api): …` / `docs: …`)
+- [ ] No `.env`, secrets, `node_modules`, or `.next`
+- [ ] One topic per PR

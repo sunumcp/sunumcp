@@ -1,17 +1,17 @@
-# Serveurs de référence (hub)
+# Hub reference servers
 
-Deux MCP **lecture seule**, maintenus avec le hub pour la démo V1 (F83).
-Ce ne sont **pas** tous les serveurs du catalogue : les autres fiches sont du seed
-sans code ici, et les serveurs communautaires auront leurs propres repos plus tard.
+Two **read-only** MCPs shipped with the hub for the V1 demo (F83).
+They are **not** the whole catalogue: other listings are seed metadata only.
+Community servers will live in their own repos later.
 
-| Dossier | Rôle | Port local |
-|---------|------|------------|
-| `sn-jours-feries` | Jours fériés SN | 8101 |
-| `sn-prayer-times` | Horaires de prière SN | 8102 |
+| Directory | Role | Local port |
+|-----------|------|------------|
+| `sn-jours-feries` | Senegal public holidays | 8101 |
+| `sn-prayer-times` | Senegal prayer times | 8102 |
 
 ```bash
 cd servers/sn-jours-feries && uv sync && uv run python server.py
 ```
 
-Le portail n’importe pas ces dossiers : il lit l’API / Postgres.
-Ces processus servent à **essayer un vrai MCP** (Cursor, sandbox plus tard).
+The portal does not import these folders; it reads the API / Postgres.
+These processes exist so you can **try a real MCP** (Cursor, sandbox later).
